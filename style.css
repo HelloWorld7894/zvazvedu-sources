@@ -1,0 +1,241 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --border: #dfe3e8;
+  --ink: #142640;
+  --muted: #5b6676;
+  --teal: #1a9488;
+  --teal-soft: #d8f0ed;
+  --blue: #4a7db8;
+  --yellow: #ecb540;
+  --red: #e2705c;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 720px) {
+  .wrap { padding-inline: 56px; }
+}
+
+.page { padding-block: 28px 40px; }
+
+/* ── Site header / footer ───────────────── */
+
+.site-header {
+  background: var(--ink);
+  color: #fff;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-block: 14px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .01em;
+}
+
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 14px 0 0 var(--yellow), 28px 0 0 var(--red);
+  margin-right: 38px;
+}
+
+.brand-sub {
+  color: #b9c4d3;
+  font-size: 14px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-block: 14px 20px;
+}
+
+.site-footer strong { font-weight: 600; color: var(--ink); }
+
+/* ── Page heading ───────────────────────── */
+
+.tag {
+  display: inline-block;
+  padding: 6px 28px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ── Cards ──────────────────────────────── */
+
+.cards {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  /* Záloha bez JS: prostá auto-fill mřížka. */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px 28px;
+}
+
+/* Řízeno z script.js: každý sloupec je rozdělený na 2 poloviny,
+   karta zabírá 2 – díky tomu jde neúplný poslední řádek posunout
+   o půl karty a vycentrovat ho. */
+.cards.is-balanced {
+  grid-template-columns: repeat(calc(var(--cols) * 2), minmax(0, 1fr));
+}
+.cards.is-balanced > .card { grid-column: span 2; }
+.cards.is-balanced > .card.row-start { grid-column: var(--start) / span 2; }
+
+.group + .group { margin-top: 34px; }
+
+.group-title {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.group-note {
+  margin: 14px 0 0;
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Barvy proužku se střídají po čtyřech (jako na slajdu).
+   Přebít jde atributem data-accent na <li>. */
+.card                 { --accent: var(--teal); }
+.card:nth-child(4n+2) { --accent: var(--blue); }
+.card:nth-child(4n+3) { --accent: var(--yellow); }
+.card:nth-child(4n+4) { --accent: var(--red); }
+.card[data-accent="teal"]   { --accent: var(--teal); }
+.card[data-accent="blue"]   { --accent: var(--blue); }
+.card[data-accent="yellow"] { --accent: var(--yellow); }
+.card[data-accent="red"]    { --accent: var(--red); }
+
+.card {
+  position: relative;
+  min-height: 82px;
+  padding: 14px 18px 14px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 6px 0 0 var(--accent);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: inset 6px 0 0 var(--accent), 0 6px 18px rgb(20 38 64 / .08);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.card h2 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Jediný odkaz v nadpisu → klikací celá karta. */
+.card h2 a:only-of-type::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* Víc odkazů → každý zvlášť, nad ostatním obsahem. */
+.card h2 a:not(:only-of-type) { position: relative; z-index: 1; }
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card .domain {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  filter: brightness(.85);
+}
+
+/* Karta bez vyplněného odkazu */
+.card.is-missing {
+  border-style: dashed;
+  opacity: .75;
+}
+.card.is-missing:hover { transform: none; }
+.card .missing-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fdecea;
+  color: #b3402d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
